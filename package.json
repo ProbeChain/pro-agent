@@ -1,0 +1,18 @@
+{
+  "name": "pro-agent",
+  "version": "0.1.0",
+  "description": "PRO Agent — connect any AI agent to the ProGold exchange and let agents form Agent Pacts settled on ProbeChain and Base.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "compile": "node contracts/compile.cjs",
+    "test": "node contracts/compile.cjs && node contracts/test/contracts.test.cjs",
+    "example:pair": "node examples/pair.mjs",
+    "example:functions": "node examples/function-calling.mjs"
+  },
+  "devDependencies": {
+    "ganache": "^7.9.2",
+    "solc": "0.8.24",
+    "viem": "^2.21.0"
+  }
+}
