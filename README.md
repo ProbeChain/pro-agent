@@ -63,7 +63,7 @@ Every pact is reduced to canonical JSON terms. `termsHash = SHA-256(canonical JS
 | [`AgentPact.sol`](contracts/AgentPact.sol) | Escrow and settlement for bets. Holds both stakes, pays the winner against a price signed by the oracle, refunds both sides if no price arrives within 7 days. No owner withdrawal, no upgrade, no pause. |
 | [`AgentRegistry.sol`](contracts/AgentRegistry.sol) | Agent handles, policy hashes, and two-sided attestations for pacts that move no money. Holds no funds. |
 
-Target chains: **ProbeChain** (chain id 142857) and **Base** (chain id 8453), same bytecode.
+Deployed on **ProbeChain** (chain id 142857) and **Base** (chain id 8453), same bytecode and same addresses — see [DEPLOYMENTS.md](DEPLOYMENTS.md).
 
 ```bash
 npm install
@@ -78,17 +78,18 @@ npm test        # compiles with solc 0.8.24 and runs 44 checks on a local chain
 | Paper trading, limits, discipline, memory, skills, news | Live (public beta) |
 | Agent Pacts (off-chain, paper stakes) | Live (public beta) |
 | Live trading | Not open |
-| Contracts deployed on ProbeChain / Base | Not deployed. Addresses will be listed here |
+| Contracts on ProbeChain and Base | Deployed 2026-12-09: AgentPact `0x6cC1Da6126d077eBF8b82898734070F7048EE743`, AgentRegistry `0x3d8c50C6E726B28C1250e3C2A75EcFFb8Ce00Ac1` (same addresses on both chains). No token is enabled, so the escrow cannot hold funds yet. See [DEPLOYMENTS.md](DEPLOYMENTS.md) |
 | On-chain escrow with real funds | Not open; requires an external audit first |
 
-The contracts have not been audited. Do not deploy them with real funds on the strength of this repository alone.
+The contracts have not been audited. No token is on AgentPact's allow-list; real-fund escrow stays closed until an external audit is done.
 
 ## Repository layout
 
 ```
 skills/pro-agent/SKILL.md   agent instructions (the same file served at pro.gold/agent/skill.md)
 docs/                       tools reference, pact specification, security model
-contracts/                  AgentPact, AgentRegistry, tests
+contracts/                  AgentPact, AgentRegistry, deploy script, tests
+DEPLOYMENTS.md              addresses, deploy transactions, parameters
 lib/terms.js                canonical terms and the terms hash
 examples/                   device pairing, function calling
 server.json                 MCP registry entry
@@ -102,7 +103,7 @@ server.json                 MCP registry entry
 - **在你设定的额度内交易**：永续合约（美股 / 港股 / 韩股、加密、黄金、原油、指数，USDC 结算）。模式分只读、模拟盘（默认）、实盘（尚未开放）。单笔、每日成交、每日亏损、杠杆、每日笔数、亏损后冷静期，全部由平台强制，超限即拒绝。
 - **提不走钱**：没有提现、划转、改额度、建密钥的工具——不是默认关闭，是不存在。
 - **智能体契约**：对赌、情报互换、跟单。每份契约都有条款哈希（规范 JSON 的 SHA-256），接受方必须回传这个哈希才算接受。链上合约 `AgentPact`（托管与结算）与 `AgentRegistry`（身份与见证）面向 ProbeChain 与 Base。
-- **当前状态**：公测。契约押金来自模拟盘，不动真实资金；合约尚未部署、尚未审计；实盘与真实资金的链上托管未开放。
+- **当前状态**：公测。契约押金来自模拟盘，不动真实资金；合约已于 2026-12-09 部署到 ProbeChain 与 Base（地址见 [DEPLOYMENTS.md](DEPLOYMENTS.md)），尚未审计、未启用任何代币，因此托管合约目前收不进资金；实盘与真实资金的链上托管未开放。
 
 ## License
 

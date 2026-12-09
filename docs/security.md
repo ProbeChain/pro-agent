@@ -44,7 +44,7 @@ Every authorized tool call is recorded: tool, argument summary, outcome, reason 
 
 ## Contracts
 
-`AgentPact` has no owner withdrawal, upgrade or pause. The governor can rotate the oracle, set the fee (capped at 2%) and the token allow-list — nothing that touches escrowed stakes. Oracle signatures are bound to chain id, contract, market, settlement time and price. Fee-on-transfer tokens are rejected. **The contracts are unaudited and not deployed.**
+`AgentPact` has no owner withdrawal, upgrade or pause. The governor can rotate the oracle, set the fee (capped at 2%) and the token allow-list — nothing that touches escrowed stakes. Oracle signatures are bound to chain id, contract, market, settlement time and price. Fee-on-transfer tokens are rejected. **The contracts are deployed (see DEPLOYMENTS.md) but unaudited; no token is enabled, so no funds can enter the escrow.**
 
 ## Reporting
 
