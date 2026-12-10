@@ -62,6 +62,14 @@ Order book snapshot for one contract: best bid / ask, spread, and up to 50 level
 | `symbol` * | string | Contract symbol exactly as returned by list_markets, e.g. "S-BTCUSD/USDC" or "S-AAPL/USDC". |
 | `depth` | integer | Levels per side (default 20). |
 
+## get_open_interest · public
+
+Open interest: the total size of open positions per contract (long and short quantity, number of positions), refreshed every 30 seconds. Omit symbol for all contracts. Rising open interest with rising price means new money is entering; falling open interest means positions are closing.
+
+| Parameter | Type | Description |
+|---|---|---|
+| `symbol` | string | Contract symbol, e.g. S-BTCUSD/USDC. Omit for all. |
+
 ## start_session
 
 Call this once at the start of every session, before anything else. Returns in one call: the mode (read / paper / live) and limits, what is used in the last 24h, your current exposure (positions and open orders, including ones placed elsewhere in live mode), the platform discipline, the owner's house rules and preferences, and your last lessons. Then tell the owner the mode and anything that needs attention.
@@ -122,11 +130,11 @@ Dry run. Shows the estimated fill price, order value, margin and fee, whether th
 | `price` | number | Required for LIMIT. |
 | `leverage` | integer |  |
 | `reduce_only` | boolean |  |
-| `time_in_force` | `GTC` / `IOC` / `POST_ONLY` | LIMIT orders only. GTC (default) rests until filled or cancelled; IOC fills now or is not placed; POST_ONLY is refused if it would fill immediately. |
-| `stop_loss` | number | Optional stop-loss trigger price for the position this order opens or adds to. Below entry for BUY, above entry for SELL. Paper only for now. |
-| `take_profit` | number | Optional take-profit trigger price. Above entry for BUY, below entry for SELL. When one of stop_loss / take_profit fires, the other is cancelled. Paper only for now. |
+| `time_in_force` | `GTC` / `IOC` / `POST_ONLY` | LIMIT orders only. GTC (default) rests until filled or cancelled; IOC fills what it can now and the rest is cancelled; POST_ONLY is refused if it would fill immediately (live: checked against the order book just before sending). |
+| `stop_loss` | number | Optional stop-loss trigger price for the position this order opens or adds to. Below entry for BUY, above entry for SELL. Triggers on the mark price and exits at market. Live: set on the exchange position itself, so it keeps working even if this connection is revoked. |
+| `take_profit` | number | Optional take-profit trigger price. Above entry for BUY, below entry for SELL. When one of stop_loss / take_profit fires, the other is cancelled. |
 | `expected_price` | number | The price you based the decision on (from get_ticker or preview_order). Needed for max_slippage_pct. |
-| `max_slippage_pct` | number | Refuse the order if the price has moved more than this percent against you since expected_price. Paper only for now. |
+| `max_slippage_pct` | number | Refuse the order if the price has moved more than this percent against you since expected_price. |
 
 ## place_order
 
@@ -143,11 +151,11 @@ Place a perpetual-contract order within the limits the account owner set. BUY op
 | `reduce_only` | boolean | true = may only reduce an existing position. |
 | `client_order_id` * | string | Your own unique id for this order (8-64 chars: letters, digits, _ . : -). Reuse the SAME id when retrying, so the order is never placed twice. |
 | `reason` * | string | One sentence saying why you are placing this order. The account owner reads it in the activity log. |
-| `time_in_force` | `GTC` / `IOC` / `POST_ONLY` | LIMIT orders only. GTC (default) rests until filled or cancelled; IOC fills now or is not placed; POST_ONLY is refused if it would fill immediately. |
-| `stop_loss` | number | Optional stop-loss trigger price for the position this order opens or adds to. Below entry for BUY, above entry for SELL. Paper only for now. |
-| `take_profit` | number | Optional take-profit trigger price. Above entry for BUY, below entry for SELL. When one of stop_loss / take_profit fires, the other is cancelled. Paper only for now. |
+| `time_in_force` | `GTC` / `IOC` / `POST_ONLY` | LIMIT orders only. GTC (default) rests until filled or cancelled; IOC fills what it can now and the rest is cancelled; POST_ONLY is refused if it would fill immediately (live: checked against the order book just before sending). |
+| `stop_loss` | number | Optional stop-loss trigger price for the position this order opens or adds to. Below entry for BUY, above entry for SELL. Triggers on the mark price and exits at market. Live: set on the exchange position itself, so it keeps working even if this connection is revoked. |
+| `take_profit` | number | Optional take-profit trigger price. Above entry for BUY, below entry for SELL. When one of stop_loss / take_profit fires, the other is cancelled. |
 | `expected_price` | number | The price you based the decision on (from get_ticker or preview_order). Needed for max_slippage_pct. |
-| `max_slippage_pct` | number | Refuse the order if the price has moved more than this percent against you since expected_price. Paper only for now. |
+| `max_slippage_pct` | number | Refuse the order if the price has moved more than this percent against you since expected_price. |
 
 ## close_position
 

@@ -44,11 +44,11 @@ Call start_session once before anything else: it returns the mode (read / paper 
 7. If anything looks wrong, call `pause_trading` (stop-loss / take-profit orders stay in place). Only the owner can resume, at https://pro.gold/account/agents.
 8. You cannot withdraw, transfer, change limits or create keys. If the owner asks, tell them to do it on the ProGold website.
 
-## Tools (42)
+## Tools (43)
 
 ⚠️ = places, accepts or changes something.
 
-### Market data (10) — no sign-in needed
+### Market data (11) — no sign-in needed
 
 - `list_markets` — List tradable perpetual contracts on ProGold (US / HK / KR stocks, crypto, gold, oil, indices), with last price and 24h change.
 - `get_ticker` — Latest price, mark price, 24h high / low / change and funding rate for one contract.
@@ -57,6 +57,7 @@ Call start_session once before anything else: it returns the mode (read / paper 
 - `get_tickers` — Latest price, mark price, 24h change, high / low, volume and funding for up to 50 contracts in one call.
 - `get_candles` — OHLCV candles for one contract, oldest first (the same data as the ProGold chart).
 - `get_orderbook` — Order book snapshot for one contract: best bid / ask, spread, and up to 50 levels per side as [price, quantity].
+- `get_open_interest` — Open interest: the total size of open positions per contract (long and short quantity, number of positions), refreshed every 30 seconds.
 - `search_news` — Search PRO News (proai.mn): 24/7 financial headlines across stocks, crypto, metals, oil, FX and macro.
 - `list_pro_agents` — The ProGold house trading agents shown at proai.mn/flash/agents (simulated accounts): desk, net value, return versus benchmark, and each one's latest action with its stated reason.
 - `get_pro_agent` — One house agent in detail: rule, holdings, watch list and latest action.

@@ -1,6 +1,6 @@
 {
   "name": "pro-agent",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ProGold for Claude Code: market data (candles, order book, tickers), paper and live trading inside owner-set limits, exposure across the whole account, a trade journal, and a confirmation card before every order.",
   "author": {
     "name": "ProGold",

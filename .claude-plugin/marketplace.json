@@ -7,7 +7,7 @@
       "name": "pro-agent",
       "source": "./plugins/claude-code",
       "description": "ProGold market data, paper and live trading inside owner-set limits, trade journal, and an order-confirmation card you approve before anything is placed. No withdrawal tools exist.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "finance",
       "homepage": "https://pro.gold/agent"
     }
