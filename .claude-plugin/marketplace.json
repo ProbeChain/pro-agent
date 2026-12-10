@@ -1,0 +1,15 @@
+{
+  "name": "pro-agent",
+  "owner": { "name": "ProbeChain", "url": "https://github.com/ProbeChain" },
+  "metadata": { "description": "PRO Agent for Claude Code: trade on ProGold inside limits the account owner sets." },
+  "plugins": [
+    {
+      "name": "pro-agent",
+      "source": "./plugins/claude-code",
+      "description": "ProGold market data, paper and live trading inside owner-set limits, trade journal, and an order-confirmation card you approve before anything is placed. No withdrawal tools exist.",
+      "version": "0.2.0",
+      "category": "finance",
+      "homepage": "https://pro.gold/agent"
+    }
+  ]
+}

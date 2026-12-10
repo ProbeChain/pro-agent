@@ -1,0 +1,20 @@
+{
+  "name": "pro-agent",
+  "version": "0.2.0",
+  "description": "ProGold for Claude Code: market data (candles, order book, tickers), paper and live trading inside owner-set limits, exposure across the whole account, a trade journal, and a confirmation card before every order.",
+  "author": {
+    "name": "ProGold",
+    "url": "https://pro.gold"
+  },
+  "homepage": "https://pro.gold/agent",
+  "repository": "https://github.com/ProbeChain/pro-agent",
+  "license": "MIT",
+  "keywords": [
+    "trading",
+    "exchange",
+    "perpetuals",
+    "mcp",
+    "progold"
+  ],
+  "privacyPolicyUrl": "https://pro.gold/privacy"
+}

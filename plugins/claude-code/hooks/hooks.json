@@ -1,0 +1,11 @@
+{
+  "description": "PRO Agent: show a fixed confirmation card before any order, close, bulk cancel or pact. The card is built from the tool arguments by this script, not by the model.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*pro-agent.*__(place_order|close_position|cancel_all_orders|propose_pact|accept_pact)",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/confirm.mjs\"", "timeout": 10 }]
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "name": "gold.pro/pro-agent",
   "title": "PRO Agent — ProGold",
   "description": "Trade ProGold perpetual contracts (stocks, crypto, commodities) from any AI agent, inside owner-set limits. Paper trading by default; no withdrawals.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://pro.gold/agent",
   "remotes": [
     {
